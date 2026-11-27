@@ -31,6 +31,32 @@ def validate_prices(prices: List[float], name: str = "prices") -> List[float]:
     return validated
 
 
+def validate_number(
+    value: float,
+    name: str,
+    *,
+    positive: bool = False,
+    non_negative: bool = False,
+) -> float:
+    """Validate a single finite numeric scalar (bools rejected).
+
+    Args:
+        value: The value to check.
+        name: Argument name used in error messages.
+        positive: If True, require ``value > 0``.
+        non_negative: If True, require ``value >= 0``.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f"{name} must be numeric, got {type(value).__name__}")
+    if value != value or math.isinf(value):
+        raise ValueError(f"{name} must be a finite number, got {value}")
+    if positive and value <= 0:
+        raise ValueError(f"{name} must be positive, got {value}")
+    if non_negative and value < 0:
+        raise ValueError(f"{name} must not be negative, got {value}")
+    return float(value)
+
+
 def validate_text(text: str, name: str = "text") -> str:
     """Validate that input is a non-empty string."""
     if not isinstance(text, str):

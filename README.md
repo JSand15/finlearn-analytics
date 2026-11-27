@@ -1,6 +1,6 @@
 # finlearn-analytics
 
-**Detect 69 behavioral-finance biases in investment memos — plus Sharpe ratio, max drawdown, and benchmark analytics. Pure Python, zero dependencies.**
+**Detect 69 behavioral-finance biases in investment memos — plus Sharpe, Sortino, VaR, benchmark analytics, and student-friendly money calculators. Pure Python, zero dependencies.**
 
 [![PyPI version](https://badge.fury.io/py/finlearn-analytics.svg)](https://pypi.org/project/finlearn-analytics/)
 [![CI](https://github.com/JSand15/finlearn-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/JSand15/finlearn-analytics/actions/workflows/ci.yml)
@@ -107,6 +107,53 @@ Applies behavioral finance heuristics to score the quality of an investment memo
 
 **Parameters:** `memo_text` — full text of the investment memo as a string.  
 **Returns:** `dict` with keys `word_count`, `sentiment_score`, `overconfidence_flags`, `behavioral_biases`, `clarity_score`, `recommendation`.
+
+---
+
+### Risk Metrics
+
+| Function | Returns |
+|----------|---------|
+| `calculate_sortino_ratio(returns, risk_free_rate=0.0)` | `float`: annualized Sortino ratio. Like Sharpe, but only downside volatility counts as risk. |
+| `calculate_volatility(returns, annualize=True)` | `float`: sample standard deviation of daily returns, annualized by default. |
+| `calculate_value_at_risk(returns, confidence=0.95)` | `float`: historical one-day VaR. `-0.023` means "on 5% of days you lost 2.3% or more." |
+| `calculate_cagr(start_value, end_value, years)` | `float`: compound annual growth rate. |
+
+```python
+from finlearn import calculate_sortino_ratio, calculate_value_at_risk, calculate_cagr
+
+returns = [0.012, -0.005, 0.008, 0.003, -0.002, 0.015, 0.001, -0.007, 0.009, 0.004]
+print(f"Sortino: {calculate_sortino_ratio(returns):.2f}")
+print(f"95% VaR: {calculate_value_at_risk(returns):.2%}")
+print(f"CAGR: {calculate_cagr(1000, 2000, 10):.2%}")   # 7.18%
+```
+
+---
+
+### Money Planning Calculators
+
+Built for financial-literacy lessons: see what saving early and borrowing actually cost.
+
+| Function | Returns |
+|----------|---------|
+| `compound_growth(principal, annual_rate, years, monthly_contribution=0.0, compounds_per_year=12)` | `dict`: `final_balance`, `total_contributed`, `total_interest`, `yearly_balances` |
+| `loan_payment(principal, annual_rate, years)` | `dict`: `monthly_payment`, `num_payments`, `total_paid`, `total_interest` |
+| `rule_of_72(annual_rate)` | `dict`: `estimate_years` (72 ÷ rate) and `exact_years` |
+
+```python
+from finlearn import compound_growth, loan_payment, rule_of_72
+
+# $1,000 now + $100/month at 7% for 10 years
+plan = compound_growth(1000, 0.07, 10, monthly_contribution=100)
+print(f"Balance: ${plan['final_balance']:,.2f}")     # $19,318.14
+print(f"Interest earned: ${plan['total_interest']:,.2f}")
+
+# $20,000 car loan at 6% APR over 5 years
+loan = loan_payment(20000, 0.06, 5)
+print(f"Monthly: ${loan['monthly_payment']:,.2f}  Interest: ${loan['total_interest']:,.2f}")
+
+print(rule_of_72(0.08))   # {'estimate_years': 9.0, 'exact_years': 9.006...}
+```
 
 ---
 

@@ -6,14 +6,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finlearn-analytics"
-version = "0.1.0"
+version = "0.2.0"
 description = "Financial analytics and behavioral finance research tools for Python"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Jeevun Sandhu"}]
 requires-python = ">=3.9"
-keywords = ["finance", "analytics", "sharpe ratio", "behavioral finance", "investment"]
+keywords = ["finance", "analytics", "sharpe ratio", "sortino ratio", "value at risk", "compound interest", "financial literacy", "behavioral finance", "investment"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Financial and Insurance Industry",
